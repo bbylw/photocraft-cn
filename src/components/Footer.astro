@@ -13,7 +13,6 @@ const project = [
   { label: 'Discord 社区', href: site.discord, ext: true },
 ];
 const community = [
-  { label: '本站 GitHub', href: site.cnRepo, ext: true },
   { label: 'ArtCraft', href: site.artcraft, ext: true },
   { label: '全部 Crafting Apps', href: site.apps, ext: true },
 ];
@@ -23,12 +22,12 @@ const community = [
   <div class="wrap">
     <div class="footer__top">
       <div class="footer__brand">
-        <a class="brand brand--footer" href="#top" aria-label="PhotoCraft 中文站，回到顶部">
+        <a class="brand brand--footer" href="#top" aria-label="PhotoCraft，回到顶部">
           <Image class="brand__icon" src={fox} alt="" width={96} height={96} />
           <span class="brand__name">PhotoCraft</span>
         </a>
         <p>用纯 Rust 净室重写的开源图像编辑器。<br />把 Photoshop，重新画一遍。</p>
-        <a class="footer__artcraft" href={site.artcraft} target="_blank" rel="noopener noreferrer">ArtCraft 团队与社区出品 <span aria-hidden="true">↗</span></a>
+        <a class="footer__artcraft" href={site.artcraft} target="_blank" rel="noopener noreferrer">ArtCraft 团队与社区出品</a>
       </div>
 
       <div class="footer__cols">
@@ -46,7 +45,7 @@ const community = [
           <h4>项目</h4>
           <ul>
             {project.map((item) => (
-              <li><a href={item.href} target="_blank" rel="noopener noreferrer">{item.label} <span aria-hidden="true">↗</span></a></li>
+              <li><a href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a></li>
             ))}
           </ul>
         </nav>
@@ -54,7 +53,7 @@ const community = [
           <h4>社区</h4>
           <ul>
             {community.map((item) => (
-              <li><a href={item.href} target="_blank" rel="noopener noreferrer">{item.label} <span aria-hidden="true">↗</span></a></li>
+              <li><a href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a></li>
             ))}
             <li><span class="footer__license">{site.license}</span></li>
           </ul>
@@ -70,9 +69,9 @@ const community = [
     </div>
 
     <div class="footer__bottom">
-      <span class="footer__domain">PHOTOCRAFT.NDJP.NET / 中文站</span>
+      <span class="footer__domain">PHOTOCRAFT.NDJP.NET</span>
       <span class="footer__credit">{credits.artworks}</span>
-      <a class="footer__totop" href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
+      <a class="footer__totop" href="#top">回到顶部</a>
     </div>
   </div>
 </footer>

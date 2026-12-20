@@ -201,42 +201,18 @@ button {
 .btn--cream:hover {
   background: var(--gold);
 }
-.btn__icon {
-  display: grid;
-  place-items: center;
-  width: 25px;
-  height: 25px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.16);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 500;
-  transition: transform 0.25s var(--ease);
-}
-.btn--outline .btn__icon { background: rgba(17, 20, 27, 0.08); }
-.btn:hover .btn__icon { transform: translateY(2px); }
-.btn--outline:hover .btn__icon,
-.btn--ink:hover .btn__icon { transform: translate(2px, -2px); }
-
 .textlink {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
   padding-bottom: 3px;
   border-bottom: 1px solid currentColor;
   color: var(--ink);
   font-size: 14px;
   font-weight: 600;
   line-height: 1.5;
-  transition: color 0.2s, gap 0.25s var(--ease), border-color 0.2s;
-}
-.textlink i {
-  font-style: normal;
-  font-family: var(--font-mono);
-  font-size: 12px;
+  transition: color 0.2s, border-color 0.2s;
 }
 .textlink:hover {
-  gap: 13px;
   color: var(--cobalt);
 }
 .textlink--cream { color: #fff7eb; }
@@ -306,18 +282,6 @@ button {
   line-height: 1;
   letter-spacing: -0.025em;
 }
-.brand__tag {
-  margin-left: 1px;
-  padding: 3px 6px;
-  border: 1px solid var(--line-strong);
-  border-radius: 99px;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 8px;
-  line-height: 1.2;
-  letter-spacing: 0.04em;
-}
-
 .site-nav {
   display: flex;
   align-items: center;
@@ -353,10 +317,6 @@ button {
   color: var(--cream);
 }
 .site-nav a.is-active span { color: var(--gold); opacity: 1; }
-.site-nav__external {
-  color: var(--cobalt) !important;
-}
-.site-nav__external span { color: var(--cobalt) !important; }
 
 .site-header__actions {
   display: flex;
@@ -771,26 +731,17 @@ button {
 .hero__scroll {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   margin-top: clamp(38px, 4.5vw, 60px);
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(17, 20, 27, 0.35);
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: 9.5px;
   letter-spacing: 0.11em;
   animation: rise 0.9s 0.55s var(--ease) both;
+  transition: color 0.2s, border-color 0.2s;
 }
-.hero__scroll i {
-  display: grid;
-  place-items: center;
-  width: 29px;
-  height: 29px;
-  border: 1px solid var(--ink);
-  border-radius: 50%;
-  color: var(--ink);
-  font-style: normal;
-  animation: bob 2.2s ease-in-out infinite;
-}
-.hero__scroll:hover { color: var(--ink); }
+.hero__scroll:hover { color: var(--ink); border-color: var(--ink); }
 
 /* ---------- ticker ---------- */
 
@@ -2121,16 +2072,15 @@ button {
 .psd__link {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
   margin-top: 15px;
   padding-bottom: 2px;
   border-bottom: 1px solid var(--ink);
   font-size: 12.5px;
   font-weight: 600;
   line-height: 1.5;
-  transition: color 0.2s, border-color 0.2s, gap 0.2s;
+  transition: color 0.2s, border-color 0.2s;
 }
-.psd__link:hover { gap: 10px; border-color: var(--coral); color: var(--coral); }
+.psd__link:hover { border-color: var(--coral); color: var(--coral); }
 
 /* ---------- agents + under the hood ---------- */
 
@@ -2670,7 +2620,7 @@ button {
 .platform__link {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   padding-top: 11px;
   border-top: 1px solid var(--line);
   color: var(--ink);
@@ -2680,9 +2630,7 @@ button {
   letter-spacing: 0.05em;
   transition: color 0.2s;
 }
-.platform__link span { transition: transform 0.2s var(--ease); }
 .platform:hover .platform__link { color: var(--cobalt); }
-.platform:hover .platform__link span { transform: translate(2px, -2px); }
 
 .dl-notes {
   display: grid;
@@ -2800,16 +2748,6 @@ button {
   letter-spacing: 0.02em;
 }
 .app-card__use { color: var(--muted); font-size: 11px; line-height: 1.7; }
-.app-card__arrow {
-  position: absolute;
-  right: 12px;
-  bottom: 10px;
-  color: rgba(17, 20, 27, 0.3);
-  font-size: 12px;
-  line-height: 1;
-  transition: transform 0.2s var(--ease), color 0.2s;
-}
-.app-card:hover .app-card__arrow { color: var(--coral); transform: translate(2px, -2px); }
 .app-card--feature {
   grid-column: span 2;
   align-items: center;
@@ -2852,7 +2790,6 @@ button {
 .app-card__cta {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
   width: fit-content;
   margin-top: 12px;
   padding-bottom: 2px;
@@ -2862,7 +2799,6 @@ button {
   line-height: 1.5;
   letter-spacing: 0.05em;
 }
-.app-card__cta i { font-style: normal; }
 .app-card--community .app-card__name-row em { background: var(--coral); color: #fff8ef; }
 
 .apps__foot {
@@ -2906,7 +2842,7 @@ button {
 .faq__contact a {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   padding: 11px 14px;
   border: 1.5px solid var(--ink);
   border-radius: 10px;
@@ -2916,7 +2852,6 @@ button {
   transition: background-color 0.2s, color 0.2s, transform 0.25s var(--ease);
 }
 .faq__contact a:hover { background: var(--ink); color: var(--cream); transform: translateX(4px); }
-.faq__contact i { font-style: normal; }
 .faq__seal {
   display: inline-grid;
   place-items: center;
@@ -3153,7 +3088,6 @@ button {
 .footer__artcraft {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
   padding-bottom: 3px;
   border-bottom: 1px solid rgba(241, 199, 91, 0.45);
   color: var(--gold);
@@ -3182,13 +3116,11 @@ button {
 .footer__cols a {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
   color: rgba(246, 241, 229, 0.72);
   font-size: 12px;
   line-height: 1.6;
   transition: color 0.2s, transform 0.2s;
 }
-.footer__cols a span { color: inherit; font-size: 9px; opacity: 0.45; }
 .footer__cols a:hover { color: var(--gold); transform: translateX(3px); }
 .footer__license {
   display: inline-block;
@@ -3273,16 +3205,11 @@ button {
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
-@keyframes bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(4px); }
-}
 
 /* ---------- responsive ---------- */
 
 @media (max-width: 1260px) {
   .hero__side-text { display: none; }
-  .site-nav__external { display: none; }
 }
 
 @media (max-width: 1120px) {
@@ -3313,7 +3240,7 @@ button {
   }
   .site-nav a { padding: 12px 13px; font-size: 14.5px; }
   .site-nav a span { font-size: 9px; }
-  .site-nav__external { display: inline-flex; }
+  
   .hero__sun { top: 214px; right: 3vw; width: clamp(320px, 36vw, 430px); }
   .hero__ring { top: 190px; right: calc(3vw - 56px); width: clamp(390px, 46vw, 540px); }
   .formats { grid-template-columns: 1fr; }
@@ -3372,7 +3299,7 @@ button {
   .faq__side { position: static; }
   .faq__lede { max-width: 540px; }
   .faq__contact { flex-direction: row; flex-wrap: wrap; max-width: none; }
-  .faq__contact a { gap: 26px; }
+  
   .faq__seal { display: none; }
   .closer__in { grid-template-columns: minmax(0, 1fr); gap: 42px; }
   .closer__badge { justify-self: start; }
@@ -3403,7 +3330,7 @@ button {
   .brand { gap: 8px; }
   .brand__icon { width: 32px; height: 32px; border-radius: 9px; }
   .brand__name { font-size: 24px; }
-  .brand__tag { display: none; }
+  
   .gh-link { padding: 7px; }
   .gh-link span { display: none; }
   .gh-link svg { width: 19px; height: 19px; }
@@ -3589,6 +3516,6 @@ button {
   }
   .ticker__track,
   .closer__badge-text,
-  .hero__scroll i { animation: none !important; }
+  
   .js .reveal { opacity: 1; transform: none; }
 }

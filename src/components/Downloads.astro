@@ -28,14 +28,8 @@ import { platforms, site } from '../data/site';
         <p>PhotoCraft 页面会引导你选好平台与安装包。装完即可离线使用——不需要账号，也不需要联网激活。</p>
       </div>
       <div class="dl-hero__actions">
-        <a class="btn btn--ink btn--lg" href={site.download} target="_blank" rel="noopener noreferrer">
-          前往 getartcraft.com
-          <span class="btn__icon" aria-hidden="true">↗</span>
-        </a>
-        <a class="textlink" href={site.latest} target="_blank" rel="noopener noreferrer">
-          <span>在 GitHub 查看最新构建</span>
-          <i aria-hidden="true">↗</i>
-        </a>
+        <a class="btn btn--ink btn--lg" href={site.download} target="_blank" rel="noopener noreferrer">前往 getartcraft.com</a>
+        <a class="textlink" href={site.latest} target="_blank" rel="noopener noreferrer">在 GitHub 查看最新构建</a>
         <ul>
           <li>免费开源</li>
           <li>离线可用</li>
@@ -60,10 +54,7 @@ import { platforms, site } from '../data/site';
             ))}
           </ul>
           <p class="platform__note">{p.note}</p>
-          <a class="platform__link" href={site.releases} target="_blank" rel="noopener noreferrer">
-            查看发行文件
-            <span aria-hidden="true">↗</span>
-          </a>
+          <a class="platform__link" href={site.releases} target="_blank" rel="noopener noreferrer">查看发行文件</a>
         </article>
       ))}
     </div>

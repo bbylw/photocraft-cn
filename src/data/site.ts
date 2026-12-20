@@ -23,11 +23,9 @@ function appIcon(id: string): ImageMetadata {
 
 export const site = {
   name: 'PhotoCraft',
-  cn: 'PhotoCraft 中文站',
   tagline: '用纯 Rust 净室重写的开源图像编辑器',
   domain: 'photocraft.ndjp.net',
   github: 'https://github.com/storytold/photocraft',
-  cnRepo: 'https://github.com/bbylw/photocraft-cn',
   releases: 'https://github.com/storytold/photocraft/releases',
   latest: 'https://github.com/storytold/photocraft/releases/latest',
   download: 'https://getartcraft.com/apps/photocraft',
@@ -597,5 +595,4 @@ export const faqs = [
 export const credits = {
   artworks: '作品图像均来自公有领域（Wikimedia Commons、NASA、美国国家档案馆），来源列于仓库 docs/images/SOURCES.md。',
   trademark: 'Adobe 与 Photoshop 是 Adobe Inc. 的商标或注册商标。PhotoCraft 是独立开源项目，与 Adobe 无关联、未获其赞助或背书；相关名称仅用于说明兼容的工作流。',
-  translation: '本站为社区维护的中文站点，内容跟随 PhotoCraft 项目更新。',
 };
