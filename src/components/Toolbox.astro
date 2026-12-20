@@ -1,0 +1,122 @@
+---
+import { capabilities, figures, formatGroups, formatNotes, tools } from '../data/site';
+const fresh = tools.filter((t) => t.isNew);
+---
+
+<section class="section toolbox" id="toolbox">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="sec-head__meta">
+        <span class="sec-no">03</span>
+        <span>THE TOOLBOX</span>
+        <span class="sec-head__line"></span>
+        <span>72 TOOLS · 16 ADJUSTMENTS · 500+ COMMANDS</span>
+      </div>
+      <div class="sec-head__row">
+        <h2 class="sec-title">开箱，是一整间<br /><em>图像工坊。</em></h2>
+        <div class="sec-head__aside">
+          <p>从最熟悉的移动、选框和画笔，到钢笔、修复、混合器画笔与调整画笔。不是演示版的功能清单，而是一整套按 Photoshop 工坊方式摆好的工具台。</p>
+          <p class="sec-head__tiny">EVERYTHING IN THE BOX · 不用插件补课</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="figures reveal" aria-label="关键数字">
+      {figures.map((f, i) => (
+        <div class="figure">
+          <span class="figure__no">0{i + 1}</span>
+          <strong class="figure__value">{f.value}</strong>
+          <span class="figure__label">{f.label}</span>
+        </div>
+      ))}
+    </div>
+
+    <article class="tools-card reveal">
+      <header class="tools-card__head">
+        <div class="tools-card__count">
+          <span class="tools-card__num">72</span>
+          <div>
+            <h3>个工具，一堵墙。</h3>
+            <p>按 Photoshop 工具台的习惯排列；每个工具都接在同一个命令引擎上。</p>
+          </div>
+        </div>
+        <div class="tools-card__legend">
+          <span class="legend-item"><i class="dot dot--new"></i>{fresh.length} 个本版新增</span>
+          <span class="legend-item"><i class="dot dot--zh"></i>英文名 / 中文名对照</span>
+        </div>
+      </header>
+
+      <ul class="tool-wall" aria-label="全部 72 个工具">
+        {tools.map((t, i) => (
+          <li class="tool-chip" data-new={t.isNew}>
+            <span class="tool-chip__idx">{String(i + 1).padStart(2, '0')}</span>
+            <span class="tool-chip__names">
+              <b>{t.en}</b>
+              <small>{t.cn}</small>
+            </span>
+            {t.isNew && <span class="tool-chip__new">新</span>}
+          </li>
+        ))}
+      </ul>
+
+      <footer class="tools-card__foot">
+        <p><span>本版新增</span> {fresh.map((t) => `${t.cn} ${t.en}`).join(' · ')}</p>
+        <p><span>说明</span> 艺术历史记录画笔仍为部分实现；作为对照基准的 68 个 Photoshop 工具箱工具均已具备。</p>
+      </footer>
+    </article>
+
+    <div class="caps">
+      {capabilities.map((c) => (
+        <article class="cap reveal">
+          <span class="cap__key" aria-hidden="true">{c.key}</span>
+          <div class="cap__body">
+            <p class="cap__kicker">{c.kicker}</p>
+            <h3>{c.title}</h3>
+            <p class="cap__text">{c.body}</p>
+            <ul class="cap__tags">
+              {c.tags.map((tag) => (
+                <li>{tag}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <article class="formats reveal">
+      <div class="formats__intro">
+        <p class="eyebrow eyebrow--cream">FORMATS / 开放格式</p>
+        <h3>从 PSD 到 XCF，<br /><em>都能打开。</em></h3>
+        <p>分层工程、矢量、位图、HDR，到天文 FITS 图像。文件格式不是摆设——真正读进来，真正保留图层，真正写回去。</p>
+        <div class="formats__badges">
+          <span>8 / 16 / 32-bit</span>
+          <span>RGB · CMYK · Lab</span>
+          <span>ICC 色彩管理</span>
+          <span>OpenEXR</span>
+        </div>
+      </div>
+
+      <div class="formats__groups">
+        {formatGroups.map((group) => (
+          <section class="formats__group">
+            <header>
+              <span>{group.en}</span>
+              <h4>{group.label}</h4>
+            </header>
+            <ul>
+              {group.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+
+      <div class="formats__notes">
+        {formatNotes.map((note, i) => (
+          <p><span>0{i + 1}</span>{note}</p>
+        ))}
+      </div>
+    </article>
+  </div>
+</section>

@@ -1,27 +1,64 @@
 ---
-import { apps, site } from '../data/site';
+import { Image } from 'astro:assets';
+import { craftingApps, site } from '../data/site';
 ---
 
-<section id="apps" class="section wrap">
-  <div class="apps" data-reveal="1">
-    <div class="apps__intro">
-      <p>
-        PhotoCraft 是 Crafting 应用之一：来自 <a class="link" href={site.artcraft}>ArtCraft</a>
-        团队的免费开源创意工具，每一件都用 Rust 从零写成，独立运行，也都能被 Agent 完整驱动。
-      </p>
-      <p>
-        七件应用共享同一套约定：净室编写、原生运行、在浏览器里可用，命令行与 MCP 接口一致。
-      </p>
+<section class="section apps" id="apps">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="sec-head__meta">
+        <span class="sec-no">07</span>
+        <span>THE CRAFTING APPS</span>
+        <span class="sec-head__line"></span>
+        <span>23 FREE &amp; OPEN-SOURCE CREATIVE TOOLS</span>
+      </div>
+      <div class="sec-head__row">
+        <h2 class="sec-title">同一个工坊，<br /><em>二十三件作品。</em></h2>
+        <div class="sec-head__aside">
+          <p>PhotoCraft 是 ArtCraft 的 Crafting Apps 之一：每一件都用 Rust 从零写成，能独立运行，也都能被 Agent 完整驱动。</p>
+          <p class="sec-head__tiny">FROM THE SAME TEAM &amp; COMMUNITY · 图标均为各应用原生标识</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="apps__grid">
+      {craftingApps.map((app, i) => (
+        <a
+          class:list={['app-card', 'reveal', { 'app-card--feature': app.current, 'app-card--community': app.community }]}
+          href={app.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${app.name}：${app.use}${app.community ? '（社区应用）' : ''}`}
+        >
+          <span class="app-card__no">{String(i + 1).padStart(2, '0')}</span>
+          <span class="app-card__icon">
+            <Image src={app.icon} alt="" width={96} height={96} loading="lazy" />
+          </span>
+          <span class="app-card__body">
+            <span class="app-card__name-row">
+              <strong>{app.name}</strong>
+              {app.current && <em>你在这里</em>}
+              {app.community && <em>社区应用</em>}
+            </span>
+            <span class="app-card__use">{app.use}</span>
+            {app.current && (
+              <span class="app-card__cta">下载 PhotoCraft <i aria-hidden="true">↗</i></span>
+            )}
+          </span>
+          {!app.current && <span class="app-card__arrow" aria-hidden="true">↗</span>}
+        </a>
+      ))}
     </div>
-    <div class="apps__names">
-      {
-        apps.map((app) => (
-          <a href={app.href} aria-current={app.current ? 'true' : undefined}>
-            <span class="apps__app">{app.name}</span>
-            <i>{app.use}</i>
-          </a>
-        ))
-      }
+
+    <div class="apps__foot reveal">
+      <div>
+        <p class="eyebrow eyebrow--ink">SAME CONVENTIONS / 共同约定</p>
+        <p>净室实现、纯 Rust、原生支持 macOS / Windows / Linux、浏览器端通过 WebAssembly 运行，并且完全可被 Agent 驱动。</p>
+      </div>
+      <div class="apps__foot-links">
+        <a class="btn btn--outline btn--md" href={site.artcraft} target="_blank" rel="noopener noreferrer">访问 ArtCraft <span class="btn__icon" aria-hidden="true">↗</span></a>
+        <a class="textlink" href={site.apps} target="_blank" rel="noopener noreferrer"><span>浏览全部 Crafting Apps</span><i aria-hidden="true">↗</i></a>
+      </div>
     </div>
   </div>
 </section>

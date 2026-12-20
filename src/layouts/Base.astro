@@ -1,4 +1,7 @@
 ---
+import '@fontsource-variable/noto-serif-sc';
+import '@fontsource-variable/noto-sans-sc';
+import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
 import { site } from '../data/site';
 
@@ -10,10 +13,10 @@ interface Props {
 }
 
 const {
-  title = 'PhotoCraft：用纯 Rust 从零重写的开源图像编辑器',
-  description = 'PhotoCraft 是净室逆向实现 Adobe Photoshop 的开源图像编辑器：图层、蒙版、调整图层、图层样式、文字、矢量、画笔与真正的 PSD 文件，全部运行在一个纯 Rust 编写的原生应用里。',
-  canonicalUrl = 'https://getartcraft.com/apps/photocraft',
-  image = '/og-image.jpg',
+  title = 'PhotoCraft 中文站 — 把 Photoshop，重新画一遍。',
+  description = 'PhotoCraft 是用纯 Rust 净室重写的开源图像编辑器：图层、蒙版、调整图层、图层样式、文字、矢量、画笔与真正的 PSD 文件。全原生，无 Electron，离线可用。',
+  canonicalUrl = 'https://photocraft.ndjp.net/',
+  image = 'https://photocraft.ndjp.net/og-image.jpg',
 } = Astro.props;
 ---
 
@@ -24,91 +27,108 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#133621" />
+    <meta name="theme-color" content="#f2ede1" />
+    <meta name="color-scheme" content="light" />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
 
-    <!-- Open Graph / WeChat / Telegram / Facebook -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PhotoCraft 中文站" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={image} />
     <meta property="og:locale" content="zh_CN" />
 
-    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
 
-    <link
-      rel="preload"
-      href="/fonts/eb-garamond-roman.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23133621'/%3E%3Crect x='8' y='8' width='16' height='16' fill='%23f4d96c'/%3E%3C/svg%3E"
-    />
+    <link rel="preload" href="/fonts/eb-garamond-roman.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/eb-garamond-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
-    <a class="skip" href="#index">跳到索引</a>
-
-    <nav class="rail" aria-label="快捷导航">
-      <div class="wrap rail__in">
-        <a class="rail__mark" href="#top">
-          <span class="rail__chip" aria-hidden="true"></span>
-          PhotoCraft
-        </a>
-        <div class="rail__links">
-          <a class="rail__index" href="#index">索引</a>
-          <a href={site.github} rel="noopener">GitHub</a>
-          <a class="rail__cta" href={site.download}>下载</a>
-        </div>
-      </div>
-    </nav>
-
+    <a class="skip" href="#main">跳到正文</a>
     <slot />
 
     <script>
-      document.documentElement.classList.add('js');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      const rail = document.querySelector<HTMLElement>('.rail');
-      const topline = document.querySelector<HTMLElement>('.topline');
-      if (rail && topline && 'IntersectionObserver' in window) {
-        new IntersectionObserver(
-          ([entry]) => {
-            rail.classList.toggle('is-on', !entry.isIntersecting);
-          },
-          { rootMargin: '-8px 0px 0px 0px' },
-        ).observe(topline);
-      } else {
-        rail?.classList.add('is-on');
-      }
+      // Sticky header state + mobile navigation
+      const header = document.querySelector<HTMLElement>('.site-header');
+      const menuBtn = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const nav = document.querySelector<HTMLElement>('#site-nav');
 
-      const reveals = document.querySelectorAll('[data-reveal]');
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver(
-          (entries) => {
-            for (const e of entries) {
-              if (e.isIntersecting) {
-                e.target.classList.add('is-in');
-                io.unobserve(e.target);
-              }
-            }
-          },
-          { rootMargin: '120px 0px 50px 0px', threshold: 0.02 },
-        );
-        reveals.forEach((el) => io.observe(el));
-      } else {
-        reveals.forEach((el) => el.classList.add('is-in'));
-      }
+      const setHeaderState = () => {
+        if (!header) return;
+        header.classList.toggle('is-scrolled', window.scrollY > 12);
+      };
+      setHeaderState();
+      window.addEventListener('scroll', setHeaderState, { passive: true });
 
-      window.addEventListener('beforeprint', () => {
-        reveals.forEach((el) => el.classList.add('is-in'));
+      const closeMenu = () => {
+        if (!header || !menuBtn) return;
+        header.classList.remove('is-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('menu-open');
+      };
+
+      menuBtn?.addEventListener('click', () => {
+        if (!header) return;
+        const open = header.classList.toggle('is-open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+        document.body.classList.toggle('menu-open', open);
       });
+
+      nav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMenu));
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenu();
+      });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 1100) closeMenu();
+      });
+
+      // Reveal on scroll
+      const revealEls = document.querySelectorAll<HTMLElement>('.reveal');
+      if (reduce || !('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('is-in'));
+      } else {
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-in');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+        );
+        revealEls.forEach((el) => revealObserver.observe(el));
+      }
+
+      // Active chapter in navigation
+      const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.site-nav a[href^="#"]'));
+      const sections = navLinks
+        .map((a) => document.querySelector<HTMLElement>(a.getAttribute('href') || ''))
+        .filter((el): el is HTMLElement => Boolean(el));
+
+      if (sections.length && 'IntersectionObserver' in window) {
+        const sectionObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              navLinks.forEach((a) => {
+                a.classList.toggle('is-active', a.getAttribute('href') === `#${entry.target.id}`);
+              });
+            });
+          },
+          { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+        );
+        sections.forEach((s) => sectionObserver.observe(s));
+      }
     </script>
   </body>
 </html>

@@ -1,0 +1,82 @@
+---
+import PlatformMark from './PlatformMark.astro';
+import { platforms, site } from '../data/site';
+---
+
+<section class="section download" id="download">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="sec-head__meta">
+        <span class="sec-no">06</span>
+        <span>GET STARTED &amp; DOWNLOADS</span>
+        <span class="sec-head__line"></span>
+        <span>WIN · MACOS · LINUX · BSD · WEB</span>
+      </div>
+      <div class="sec-head__row">
+        <h2 class="sec-title">带走它，<br /><em>从任意一台设备。</em></h2>
+        <div class="sec-head__aside">
+          <p>刚认识 PhotoCraft？直接去 getartcraft.com，那里会自动推荐适合你系统的构建。要指定架构、格式或校验和？GitHub Releases 列出全部文件。</p>
+          <p class="sec-head__tiny">FREE · OPEN SOURCE · OFFLINE</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="dl-hero reveal">
+      <div class="dl-hero__copy">
+        <p class="eyebrow eyebrow--cobalt">FASTEST ROUTE / 最省事的入口</p>
+        <h3>第一次来？<br /><em>从这里开始。</em></h3>
+        <p>PhotoCraft 页面会引导你选好平台与安装包。装完即可离线使用——不需要账号，也不需要联网激活。</p>
+      </div>
+      <div class="dl-hero__actions">
+        <a class="btn btn--ink btn--lg" href={site.download} target="_blank" rel="noopener noreferrer">
+          前往 getartcraft.com
+          <span class="btn__icon" aria-hidden="true">↗</span>
+        </a>
+        <a class="textlink" href={site.latest} target="_blank" rel="noopener noreferrer">
+          <span>在 GitHub 查看最新构建</span>
+          <i aria-hidden="true">↗</i>
+        </a>
+        <ul>
+          <li>免费开源</li>
+          <li>离线可用</li>
+          <li>SHA256SUMS.txt 校验</li>
+        </ul>
+      </div>
+      <span class="dl-hero__stamp" aria-hidden="true">装</span>
+    </div>
+
+    <div class="platforms">
+      {platforms.map((p, i) => (
+        <article class="platform reveal">
+          <header class="platform__top">
+            <span class="platform__no">0{i + 1}</span>
+            <span class="platform__icon"><PlatformMark mark={p.mark} /></span>
+          </header>
+          <h3>{p.name}</h3>
+          <p class="platform__arch">{p.arch}</p>
+          <ul class="platform__chips">
+            {p.formats.map((format) => (
+              <li>{format}</li>
+            ))}
+          </ul>
+          <p class="platform__note">{p.note}</p>
+          <a class="platform__link" href={site.releases} target="_blank" rel="noopener noreferrer">
+            查看发行文件
+            <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <div class="dl-notes reveal">
+      <p>
+        <span class="dl-notes__key">想要特定格式？</span>
+        GitHub 的 latest release 包含上表全部构建。<code>&lt;ver&gt;</code> 是版本号，<code>SHA256SUMS.txt</code> 为每个文件列出校验和；历史版本和发行说明在 releases 页面。
+      </p>
+      <p>
+        <span class="dl-notes__key">Linux 小贴士</span>
+        AppImage 免安装，首次启动会把图标与菜单项注册到 <code>~/.local/share</code>；它内置 CLI，可用 <code>--cli --help</code>，或 <code>--cli mcp</code> 启动 MCP 服务。Flatpak 首次安装会提示补装 Flathub 的 freedesktop 运行时。
+      </p>
+    </div>
+  </div>
+</section>

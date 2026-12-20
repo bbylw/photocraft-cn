@@ -1,17 +1,48 @@
 ---
+import { Image } from 'astro:assets';
 import { site } from '../data/site';
+import fox from '../assets/apps/photocraft.png';
 ---
 
 <section class="closer" aria-labelledby="closer-title">
-  <div class="wrap closer__grid">
-    <div class="closer__lead" data-reveal="1">
-      <p class="closer__kicker"><span class="closer__chip" aria-hidden="true"></span>开始使用</p>
-      <h2 id="closer-title">九个入口，<br />一块画布。</h2>
+  <div class="closer__deco" aria-hidden="true">
+    <span class="closer__circle"></span>
+    <span class="closer__grid"></span>
+  </div>
+  <div class="wrap closer__in">
+    <div class="closer__copy reveal">
+      <p class="eyebrow eyebrow--cream">READY WHEN YOU ARE / 随时开工</p>
+      <h2 id="closer-title">把下一张图，<br /><em>留在自己手里。</em></h2>
+      <p>免费、开源、离线可用。PhotoCraft 在 macOS、Windows、Linux、FreeBSD 和浏览器里等你。</p>
+      <div class="closer__actions">
+        <a class="btn btn--ink btn--lg" href={site.download} target="_blank" rel="noopener noreferrer">
+          下载 PhotoCraft
+          <span class="btn__icon" aria-hidden="true">↓</span>
+        </a>
+        <a class="textlink textlink--cream" href={site.github} target="_blank" rel="noopener noreferrer">
+          <span>GitHub 源码</span>
+          <i aria-hidden="true">↗</i>
+        </a>
+      </div>
     </div>
-    <div class="closer__action" data-reveal="2">
-      <p class="closer__lede">免费、开源、离线可用。你的文件留在你自己的机器上。</p>
-      <a class="button" href={site.download}>下载 PhotoCraft</a>
-      <p class="closer__platforms">macOS / Windows / Linux / FreeBSD / Web</p>
+
+    <div class="closer__badge reveal" aria-hidden="true">
+      <div class="closer__badge-rings">
+        <svg class="closer__badge-text" viewBox="0 0 300 300">
+          <defs>
+            <path id="badge-circle" d="M150,150 m-112,0 a112,112 0 1,1 224,0 a112,112 0 1,1 -224,0" />
+          </defs>
+          <text>
+            <textPath href="#badge-circle" startOffset="0">
+              PHOTOCRAFT · OPEN SOURCE · PURE RUST · NO ELECTRON · PHOTOCRAFT · OPEN SOURCE · PURE RUST · NO ELECTRON ·
+            </textPath>
+          </text>
+        </svg>
+        <div class="closer__badge-core">
+          <Image src={fox} alt="" width={152} height={152} />
+        </div>
+      </div>
+      <p class="closer__badge-label">100% RUST · 0% CLOUD</p>
     </div>
   </div>
 </section>

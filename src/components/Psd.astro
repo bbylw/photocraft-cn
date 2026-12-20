@@ -1,48 +1,79 @@
 ---
-import { Image } from 'astro:assets';
-import { figures } from '../data/site';
-
-const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/shots/*.jpg', { eager: true });
-const demo = shots['../assets/shots/photocraft-demo.jpg']?.default;
+import { psdBullets, psdStats, site } from '../data/site';
 ---
 
-<section id="psd" class="section wrap">
-  <div class="sec-head" data-reveal="1">
-    <h2>PSD 文件</h2>
-    <p>一个独立的 Rust crate，依据 Adobe 公开规范编写，用真实文件语料测试。数字不修辞。</p>
+<section class="section psd" id="psd">
+  <div class="psd__deco" aria-hidden="true">
+    <span class="psd__ghost">PSD</span>
+    <div class="psd__stack">
+      <div class="stack-sheet stack-sheet--d"><span>CURVES</span><i></i></div>
+      <div class="stack-sheet stack-sheet--c"><span>VIBRANCE</span><i></i></div>
+      <div class="stack-sheet stack-sheet--b"><span>LIVE TYPE</span><i></i></div>
+      <div class="stack-sheet stack-sheet--a"><span>ORIGINAL PIXELS</span><i></i></div>
+    </div>
   </div>
 
-  <dl class="figures" data-reveal="2">
-    {
-      figures.map(([value, text]) => (
-        <div class="figures__cell">
-          <dt class="figures__v">{value}</dt>
-          <dd class="figures__t">{text}</dd>
+  <div class="wrap psd__in">
+    <header class="sec-head sec-head--cream">
+      <div class="sec-head__meta">
+        <span class="sec-no">04</span>
+        <span>PSD WITHOUT COMPROMISE</span>
+        <span class="sec-head__line"></span>
+        <span>CRAFT-PSD · STANDALONE CRATE</span>
+      </div>
+    </header>
+
+    <div class="psd__grid">
+      <div class="psd__lead reveal">
+        <h2 class="psd__title">PSD，<br /><em>毫厘不失。</em></h2>
+        <p class="psd__lede">
+          打开、编辑、再保存真正的 Photoshop 分层文档。PSD 支持是一个独立 crate，依照 Adobe 公开规范从零编写，并在真实世界的文件语料上反复验证——不是“能导入就算支持”。
+        </p>
+        <ul class="psd__chips">
+          <li>PSD / PSB</li>
+          <li>16 / 32-bit</li>
+          <li>CMYK · Lab</li>
+          <li>图层效果</li>
+          <li>矢量蒙版</li>
+        </ul>
+      </div>
+
+      <div class="psd__stats reveal">
+        {psdStats.map((s, i) => (
+          <article class="psd-stat">
+            <span class="psd-stat__no">0{i + 1}</span>
+            <strong>{s.value}</strong>
+            <h3>{s.label}</h3>
+            <p>{s.note}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <div class="psd__lower">
+      <ol class="psd__bullets">
+        {psdBullets.map((b) => (
+          <li class="reveal">
+            <span>{b.no}</span>
+            <div>
+              <h3>{b.title}</h3>
+              <p>{b.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <aside class="psd__aside reveal">
+        <p class="psd__aside-label">ABOUT BYTE-IDENTITY / 关于逐字节一致</p>
+        <blockquote>
+          重新保存的文件<strong>并非逐字节相同</strong>。PhotoCraft 会重写图像资源、图层记录与合成图；只有独立的 <code>craft-psd</code> crate 在脱离文档模型解析并写回时，才能逐字节复现每个可解析的语料文件。
+        </blockquote>
+        <div class="psd__aside-foot">
+          <span>corpus.rs</span>
+          <span>cargo xtask corpus --psd-tools</span>
         </div>
-      ))
-    }
-  </dl>
-
-  {
-    demo && (
-      <figure class="psd__shot" data-reveal="2">
-        <Image
-          src={demo}
-          alt="PhotoCraft 主界面：说明卡片、标题与署名文字图层、曲线与自然饱和度调整图层"
-          width={1600}
-          format="webp"
-          quality={72}
-          sizes="(min-width: 90rem) 82rem, 100vw"
-          loading="lazy"
-          decoding="async"
-        />
-        <figcaption>一个 PSD 打开之后的样子：卡片、四个文字图层、两个调整图层。</figcaption>
-      </figure>
-    )
-  }
-
-  <p class="psd__foot" data-reveal="3">
-    <span>取语料用 <code>cargo xtask corpus --all</code>，跑测试用 <code>cargo xtask test-corpus</code>。</span>
-    <span>尚未建模的数据块会被保留，而不是丢弃。</span>
-  </p>
+        <a class="psd__link" href={site.docs} target="_blank" rel="noopener noreferrer">阅读 PSD 与架构文档 <span aria-hidden="true">↗</span></a>
+      </aside>
+    </div>
+  </div>
 </section>

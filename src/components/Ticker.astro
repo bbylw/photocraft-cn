@@ -1,0 +1,15 @@
+---
+import { tickerItems } from '../data/site';
+const row = [...tickerItems, ...tickerItems];
+---
+
+<div class="ticker" aria-label="PhotoCraft 特性速览">
+  <div class="ticker__track">
+    {row.map((item) => (
+      <span class="ticker__item">
+        <span>{item}</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.4 8.1L22 6l-5.5 6L22 18l-7.6-2.1L12 24l-2.4-8.1L2 18l5.5-6L2 6l7.6 2.1z"/></svg>
+      </span>
+    ))}
+  </div>
+</div>

@@ -1,0 +1,42 @@
+---
+import { faqs, site } from '../data/site';
+---
+
+<section class="section faq" id="faq">
+  <div class="wrap faq__grid">
+    <aside class="faq__side reveal">
+      <div class="sec-head__meta sec-head__meta--stack">
+        <span class="sec-no">08</span>
+        <span>FAQ / 常见问题</span>
+      </div>
+      <h2 class="sec-title">还有疑问？<br /><em>先看这里。</em></h2>
+      <p class="faq__lede">关于能否替代 Photoshop、PSD 往返、文件格式、许可证和 Linux 拖放，我们把最常被问到的答案都放在明面上。</p>
+      <div class="faq__contact">
+        <a href={site.issues} target="_blank" rel="noopener noreferrer">
+          <span>提交 Issue</span><i aria-hidden="true">↗</i>
+        </a>
+        <a href={site.discord} target="_blank" rel="noopener noreferrer">
+          <span>来 Discord 聊聊</span><i aria-hidden="true">↗</i>
+        </a>
+      </div>
+      <span class="faq__seal" aria-hidden="true">问<br />答</span>
+    </aside>
+
+    <div class="faq__list">
+      {faqs.map((item, i) => (
+        <details class="faq-item reveal" name="faq" open={i === 0}>
+          <summary>
+            <span class="faq-item__no">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{item.q}</h3>
+            <span class="faq-item__plus" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-item__answer">
+            {item.paragraphs.map((p) => (
+              <p>{p}</p>
+            ))}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

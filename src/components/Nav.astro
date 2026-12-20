@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import { navItems, site } from '../data/site';
+import fox from '../assets/apps/photocraft.png';
+---
+
+<header class="site-header" data-header>
+  <div class="site-header__in">
+    <a class="brand" href="#top" aria-label="PhotoCraft 中文站，回到顶部">
+      <Image class="brand__icon" src={fox} alt="" width={72} height={72} />
+      <span class="brand__name">PhotoCraft</span>
+      <span class="brand__tag">中文站</span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      {navItems.map((item) => (
+        <a href={item.href}>
+          <span>{item.num}</span>
+          {item.label}
+        </a>
+      ))}
+      <a class="site-nav__external" href={site.cnRepo} target="_blank" rel="noopener noreferrer">
+        <span>CN</span>
+        本站 GitHub
+      </a>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="gh-link" href={site.github} target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看 PhotoCraft">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .7a11.3 11.3 0 0 0-3.57 22.02c.56.1.77-.24.77-.54v-1.9c-3.14.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.03-.7.08-.69.08-.69 1.13.08 1.73 1.17 1.73 1.17 1.01 1.73 2.65 1.23 3.3.94.1-.73.4-1.23.72-1.51-2.5-.29-5.14-1.25-5.14-5.57 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.16a10.8 10.8 0 0 1 5.64 0c2.15-1.46 3.1-1.16 3.1-1.16.61 1.55.23 2.7.11 2.98.72.79 1.16 1.8 1.16 3.03 0 4.33-2.64 5.28-5.16 5.56.4.35.76 1.04.76 2.1v3.12c0 .3.21.65.78.54A11.3 11.3 0 0 0 12 .7Z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a class="btn btn--ink btn--sm" href="#download">下载</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开导航">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>

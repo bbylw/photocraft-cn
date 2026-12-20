@@ -1,39 +1,78 @@
 ---
-import { site } from '../data/site';
+import { Image } from 'astro:assets';
+import { credits, navItems, site } from '../data/site';
+import fox from '../assets/apps/photocraft.png';
+
+const year = 2026;
+const explore = navItems.filter((n) => ['#plates', '#toolbox', '#psd', '#download'].includes(n.href));
+const project = [
+  { label: 'GitHub', href: site.github, ext: true },
+  { label: 'Releases', href: site.releases, ext: true },
+  { label: '文档', href: site.docs, ext: true },
+  { label: 'Issue 追踪', href: site.issues, ext: true },
+  { label: 'Discord 社区', href: site.discord, ext: true },
+];
+const community = [
+  { label: '本站 GitHub', href: site.cnRepo, ext: true },
+  { label: 'ArtCraft', href: site.artcraft, ext: true },
+  { label: '全部 Crafting Apps', href: site.apps, ext: true },
+];
 ---
 
-<footer class="footer">
+<footer class="site-footer">
   <div class="wrap">
     <div class="footer__top">
-      <a class="footer__brand" href="#top">
-        <span class="footer__chip" aria-hidden="true"></span>
-        PhotoCraft
-      </a>
-      <nav aria-label="页脚">
-        <a href="#index">索引</a>
-        <a href={site.github}>GitHub</a>
-        <a href={site.docs}>文档</a>
-        <a href={site.discord}>Discord</a>
-      </nav>
+      <div class="footer__brand">
+        <a class="brand brand--footer" href="#top" aria-label="PhotoCraft 中文站，回到顶部">
+          <Image class="brand__icon" src={fox} alt="" width={96} height={96} />
+          <span class="brand__name">PhotoCraft</span>
+        </a>
+        <p>用纯 Rust 净室重写的开源图像编辑器。<br />把 Photoshop，重新画一遍。</p>
+        <a class="footer__artcraft" href={site.artcraft} target="_blank" rel="noopener noreferrer">ArtCraft 团队与社区出品 <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="footer__cols">
+        <nav aria-label="探索">
+          <h4>探索</h4>
+          <ul>
+            {explore.map((item) => (
+              <li><a href={item.href}>{item.label}</a></li>
+            ))}
+            <li><a href="#apps">应用家族</a></li>
+            <li><a href="#faq">常见问题</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="项目">
+          <h4>项目</h4>
+          <ul>
+            {project.map((item) => (
+              <li><a href={item.href} target="_blank" rel="noopener noreferrer">{item.label} <span aria-hidden="true">↗</span></a></li>
+            ))}
+          </ul>
+        </nav>
+        <nav aria-label="社区">
+          <h4>社区</h4>
+          <ul>
+            {community.map((item) => (
+              <li><a href={item.href} target="_blank" rel="noopener noreferrer">{item.label} <span aria-hidden="true">↗</span></a></li>
+            ))}
+            <li><span class="footer__license">{site.license}</span></li>
+          </ul>
+        </nav>
+      </div>
     </div>
-    <dl class="footer__notes">
-      <div>
-        <dt>图像来源</dt>
-        <dd>
-          截图中的艺术品均处于公共领域，来自 Wikimedia Commons、NASA 与美国国家档案馆；界面截图为真实应用通过控制通道离屏渲染。
-        </dd>
-      </div>
-      <div>
-        <dt>商标与声明</dt>
-        <dd>
-          Adobe、Photoshop 是 Adobe Inc. 在美国和／或其他国家／地区的商标或注册商标。PhotoCraft
-          是一个独立的开源项目，与 Adobe Inc. 无隶属、赞助或背书关系。
-        </dd>
-      </div>
-    </dl>
-    <div class="footer__base">
-      <span>PhotoCraft · MIT / Apache-2.0</span>
-      <span>© 2026 ArtCraft 团队与 PhotoCraft 贡献者</span>
+
+    <div class="footer__giant" aria-hidden="true">PhotoCraft</div>
+
+    <div class="footer__legal">
+      <p>© {year} ArtCraft Team 与 PhotoCraft 贡献者。代码以 MIT 或 Apache-2.0 双许可证发布，由你任选其一。</p>
+      <p>{credits.trademark}</p>
+    </div>
+
+    <div class="footer__bottom">
+      <span class="footer__domain">PHOTOCRAFT.NDJP.NET / 中文站</span>
+      <span class="footer__credit">{credits.artworks}</span>
+      <a class="footer__totop" href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
     </div>
   </div>
 </footer>

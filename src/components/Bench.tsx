@@ -181,32 +181,32 @@ function Swatch({ kind }: { kind: string }) {
   if (kind === 'curve') {
     return (
       <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
-        <rect width="12" height="12" fill="#2c5238" />
-        <path d="M1 10c3 0 4-6 6-6s3 4 4 4" stroke="#e9efe2" strokeWidth="1.1" fill="none" />
+        <rect width="12" height="12" fill="var(--cobalt-deep)" />
+        <path d="M1 10c3 0 4-6 6-6s3 4 4 4" stroke="var(--cream)" strokeWidth="1.1" fill="none" />
       </svg>
     );
   }
   if (kind === 'level') {
     return (
       <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
-        <rect width="12" height="12" fill="#2c5238" />
-        <path d="M1 9h2V6h2V3h2v3h2v3h2" stroke="#e9efe2" strokeWidth="1" fill="none" />
+        <rect width="12" height="12" fill="var(--cobalt-deep)" />
+        <path d="M1 9h2V6h2V3h2v3h2v3h2" stroke="var(--cream)" strokeWidth="1" fill="none" />
       </svg>
     );
   }
   if (kind === 'vib') {
     return (
       <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
-        <circle cx="6" cy="6" r="5" fill="#7d8a72" />
-        <path d="M6 1a5 5 0 010 10z" fill="#d8ddcd" />
+        <circle cx="6" cy="6" r="5" fill="var(--coral)" />
+        <path d="M6 1a5 5 0 010 10z" fill="var(--cream)" />
       </svg>
     );
   }
   if (kind === 'half') {
     return (
       <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
-        <circle cx="6" cy="6" r="5" fill="#e9efe2" />
-        <path d="M6 1a5 5 0 010 10z" fill="#2c5238" />
+        <circle cx="6" cy="6" r="5" fill="var(--cream)" />
+        <path d="M6 1a5 5 0 010 10z" fill="var(--cobalt-deep)" />
       </svg>
     );
   }
@@ -215,15 +215,15 @@ function Swatch({ kind }: { kind: string }) {
       <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
         <defs>
           <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#f4d96c" />
-            <stop offset="1" stopColor="#08162c" />
+            <stop offset="0" stopColor="#f3c95d" />
+            <stop offset="1" stopColor="#0b1226" />
           </linearGradient>
         </defs>
         <rect width="12" height="12" fill="url(#g1)" />
       </svg>
     );
   }
-  return <span className="swatch" style={{ background: '#6f6552' }} />;
+  return <span className="swatch" style={{ background: 'var(--coral)' }} />;
 }
 
 export default function Bench({ waveSrc }: Props) {
@@ -301,7 +301,7 @@ export default function Bench({ waveSrc }: Props) {
         hctx.scale(dpr, dpr);
         hctx.clearRect(0, 0, cw, ch);
         const peak = Math.max(...hist) || 1;
-        hctx.fillStyle = 'rgba(233,239,226,0.7)';
+        hctx.fillStyle = 'rgba(244,239,226,0.72)';
         for (let x = 0; x < 256; x++) {
           const bh = (Math.sqrt(hist[x]) / Math.sqrt(peak)) * ch;
           hctx.fillRect((x / 256) * cw, ch - bh, cw / 256 + 0.6, bh);
@@ -467,10 +467,10 @@ export default function Bench({ waveSrc }: Props) {
               {selected === 'curves' && (
                 <div className="panel__curve">
                   <svg viewBox="0 0 256 100" preserveAspectRatio="none" aria-hidden="true">
-                    <path d={histPath} fill="rgba(233,239,226,0.16)" />
-                    <path d={curvePath} fill="none" stroke="#eef2e6" strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
+                    <path d={histPath} fill="rgba(244,239,226,0.16)" />
+                    <path d={curvePath} fill="none" stroke="var(--cream)" strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
                     {CURVE_POINTS.map(([x, y]) => (
-                      <rect key={x} x={x - 2} y={((255 - y) / 255) * 100 - 2} width="4" height="4" fill="#f4d96c" />
+                      <rect key={x} x={x - 2} y={((255 - y) / 255) * 100 - 2} width="4" height="4" fill="var(--gold)" />
                     ))}
                   </svg>
                 </div>
@@ -484,8 +484,8 @@ export default function Bench({ waveSrc }: Props) {
 
               {selected === 'vibrance' && (
                 <div className="panel__curve" style={{ padding: '14px' }}>
-                  <div style={{ width: '100%', height: 5, background: '#2c5238' }}>
-                    <div style={{ width: `${opacity.vibrance}%`, height: '100%', background: '#f4d96c' }} />
+                  <div style={{ width: '100%', height: 5, background: 'var(--ui-track)' }}>
+                    <div style={{ width: `${opacity.vibrance}%`, height: '100%', background: 'var(--gold)' }} />
                   </div>
                 </div>
               )}
@@ -509,8 +509,8 @@ export default function Bench({ waveSrc }: Props) {
                 <svg viewBox="0 0 100 10" preserveAspectRatio="none" height="26" width="100%" aria-hidden="true">
                   <defs>
                     <linearGradient id="gmap" x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0" stopColor="#08162c" />
-                      <stop offset="1" stopColor="#f4d96c" />
+                      <stop offset="0" stopColor="#0b1226" />
+                      <stop offset="1" stopColor="#f3c95d" />
                     </linearGradient>
                   </defs>
                   <rect width="100" height="10" fill="url(#gmap)" />

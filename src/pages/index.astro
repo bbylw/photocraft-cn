@@ -1,27 +1,110 @@
 ---
+import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Opening from '../components/Opening.astro';
-import Adjustments from '../components/Adjustments.astro';
-import Parts from '../components/Parts.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Ticker from '../components/Ticker.astro';
+import Bench from '../components/Bench.tsx';
+import Showcase from '../components/Showcase.tsx';
+import Toolbox from '../components/Toolbox.astro';
 import Psd from '../components/Psd.astro';
-import Cli from '../components/Cli.astro';
-import Platforms from '../components/Platforms.astro';
+import Agents from '../components/Agents.astro';
+import Downloads from '../components/Downloads.astro';
 import Apps from '../components/Apps.astro';
-import FaqSection from '../components/FaqSection.astro';
+import Faq from '../components/Faq.astro';
 import Closer from '../components/Closer.astro';
 import Footer from '../components/Footer.astro';
+import { features } from '../data/site';
+import greatWave from '../assets/great-wave.jpg';
+
+const wave = await getImage({ src: greatWave, width: 1400, format: 'webp', quality: 88 });
+
+const showcaseItems = await Promise.all(
+  features.map(async (f) => {
+    const [full, thumb] = await Promise.all([
+      getImage({ src: f.shot, width: 1600, format: 'webp', quality: 86 }),
+      getImage({ src: f.shot, width: 480, format: 'webp', quality: 76 }),
+    ]);
+    return {
+      id: f.id,
+      no: f.no,
+      tab: f.tab,
+      tabEn: f.tabEn,
+      art: f.art,
+      title: f.title,
+      short: f.short,
+      body: f.body,
+      specs: f.specs,
+      alt: f.alt,
+      full: full.src,
+      thumb: thumb.src,
+    };
+  }),
+);
 ---
 
 <Base>
-  <main>
-    <Opening />
-    <Adjustments />
-    <Parts />
+  <Nav />
+  <main id="main">
+    <Hero />
+    <Ticker />
+
+    <section class="section bench-sec" id="canvas">
+      <div class="wrap">
+        <header class="sec-head">
+          <div class="sec-head__meta">
+            <span class="sec-no">01</span>
+            <span>LIVE CANVAS</span>
+            <span class="sec-head__line"></span>
+            <span>REAL PIXELS · 真实引擎逻辑，不是视频</span>
+          </div>
+          <div class="sec-head__row">
+            <h2 class="sec-title">像素不动，<br /><em>画面重新呼吸。</em></h2>
+            <div class="sec-head__aside">
+              <p>别急着看文案，先拉一下这张。曲线、色阶、自然饱和度、黑白、渐变映射——把调整图层叠在《神奈川冲浪里》上，每一次开关都在浏览器里实时重算。</p>
+              <p class="sec-head__tiny">TRY IT · 点眼睛开关图层，拖不透明度试试</p>
+            </div>
+          </div>
+        </header>
+
+        <div class="bench-wrap reveal">
+          <Bench client:visible waveSrc={wave.src} />
+          <div class="bench-caption">
+            <span class="bench-caption__label">LIVE DEMO / 本地实时计算</span>
+            <p>操作方式和真实应用一致：切换图层可见性、选中图层拖不透明度，或者打开“调整”和“直方图”看每个数值怎么变。这里的调整只是 16 种里的 5 种，完整的都在应用里。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section showcase-sec" id="plates">
+      <div class="wrap">
+        <header class="sec-head sec-head--night">
+          <div class="sec-head__meta">
+            <span class="sec-no">02</span>
+            <span>FEATURES IN ACTION</span>
+            <span class="sec-head__line"></span>
+            <span>8 PLATES · REAL APP · PUBLIC-DOMAIN ART</span>
+          </div>
+          <div class="sec-head__row">
+            <h2 class="sec-title">八张工作现场，<br /><em>没有一张是效果图。</em></h2>
+            <div class="sec-head__aside">
+              <p>每一张都是真实应用在公有领域名画上干活，通过控制通道离屏渲染。点下方缩略图，翻看八种不同的编辑现场。</p>
+              <p class="sec-head__tiny">CLICK A PLATE · 从调整图层到导出</p>
+            </div>
+          </div>
+        </header>
+
+        <Showcase client:visible items={showcaseItems} />
+      </div>
+    </section>
+
+    <Toolbox />
     <Psd />
-    <Cli />
-    <Platforms />
+    <Agents />
+    <Downloads />
     <Apps />
-    <FaqSection />
+    <Faq />
     <Closer />
   </main>
   <Footer />

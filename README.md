@@ -7,6 +7,10 @@
   </a>
 </p>
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/storytold/photocraft/main/assets/app-icon/hicolor/256x256/apps/ai.storyteller.photocraft.png" width="128" height="128" alt="PhotoCraft 图标：蓝色方块上的版画风九尾狐">
+</p>
+
 <h1 align="center">PhotoCraft</h1>
 
 <p align="center">
@@ -181,8 +185,8 @@
 <table>
   <tr>
     <td width="33%" valign="top">
-      <h4>🧰 67 个工具</h4>
-      Move · Artboard · Rectangular and Elliptical Marquee · Single Row Marquee · Single Column Marquee · Lasso · Polygonal Lasso · Magnetic Lasso · Object Selection · Quick Selection · Magic Wand · Crop · Perspective Crop · Slice · Slice Select · Frame · Eyedropper · Color Sampler · Ruler · Note · Count · Remove · Spot Healing Brush · Healing Brush · Patch · Content-Aware Move · Red Eye · Brush · Pencil · Mixer Brush · Color Replacement · Clone Stamp · Pattern Stamp · History Brush · Eraser · Background Eraser · Magic Eraser · Gradient · Paint Bucket · Blur · Sharpen · Smudge · Dodge · Burn · Sponge · Pen · Freeform Pen · Curvature Pen · Add Anchor Point · Delete Anchor Point · Convert Point · Horizontal and Vertical Type · Horizontal and Vertical Type Mask · Path Selection · Direct Selection · Rectangle · Ellipse · Triangle · Polygon · Line · Custom Shape · Hand · Rotate View · Zoom
+      <h4>🧰 72 个工具</h4>
+      Move · Artboard · Rectangular and Elliptical Marquee · Single Row Marquee · Single Column Marquee · Selection Brush · Lasso · Polygonal Lasso · Magnetic Lasso · Object Selection · Quick Selection · Magic Wand · Crop · Perspective Crop · Slice · Slice Select · Frame · Eyedropper · Color Sampler · Ruler · Note · Count · Remove · Spot Healing Brush · Healing Brush · Patch · Content-Aware Move · Red Eye · Brush · Pencil · Mixer Brush · Color Replacement · Clone Stamp · Pattern Stamp · History Brush · Art History Brush · Eraser · Background Eraser · Magic Eraser · Gradient · Paint Bucket · Outline Fill · Blur · Sharpen · Smudge · Adjustment Brush · Dodge · Burn · Sponge · Pen · Freeform Pen · Curvature Pen · Add Anchor Point · Delete Anchor Point · Convert Point · Horizontal and Vertical Type · Horizontal and Vertical Type Mask · Path Selection · Direct Selection · Rectangle · Ellipse · Triangle · Polygon · Star · Line · Custom Shape · Hand · Rotate View · Zoom
     </td>
     <td width="33%" valign="top">
       <h4>🖌️ 真正的笔刷引擎</h4>
@@ -202,7 +206,7 @@
     </td>
     <td width="33%" valign="top">
       <h4>🗂️ 格式</h4>
-      PSD 与 PSB、分层 TIFF（Photoshop 的图层数据存于 TIFF 中，可任意字节序读写）、<a href="https://github.com/storytold/photocraft/blob/main/docs/pdn.md">Paint.NET 的 PDN3（读取，含可编辑图层与全部 14 种混合模式）</a>、<a href="https://github.com/storytold/photocraft/blob/main/docs/ora.md">OpenRaster（读写，含图层、组与混合模式，供 Krita、MyPaint 与 GIMP 使用）</a>、<a href="https://github.com/storytold/photocraft/blob/main/docs/kra.md">Krita 的 .kra（读取，含绘画图层、组、混合模式与透明度蒙版）</a>、SVG（作为形状图层打开，作为矢量智能对象置入），以及扁平的 PNG、JPEG、TIFF、WebP（有损与无损）、GIF、BMP、TGA、ICO、QOI、PNM、OpenEXR、Radiance HDR 与 FITS（天文图像：8/16 位与 32 位浮点，灰度或 RGB，保留文件头），还有原生的 <code>.pcraft</code> 格式。扁平格式保留它们所支持的位深：PNG 保留 8/16 位样本，TIFF 保留 8/16 位与 32 位浮点样本，OpenEXR 保留半精度/浮点样本；JPEG、WebP 及其他 8 位格式会以导出警告的方式降低更高位深的样本。各格式详情见 <a href="https://github.com/storytold/photocraft/blob/main/crates/codecs/README.md#capability-matrix-default-build">编解码能力矩阵</a>。来自 iPhone 和 Mac 的 HEIC 照片为只读（包含在官方构建中；源码构建可使用可选的 <code>--features heif</code>）。AVIF 在可选的 <code>avif</code> 构建特性下仅可写入；AVIF 解码与 JPEG XL 均不可用。Affinity 文档（<code>.af</code>、<code>.afdesign</code>、<code>.afphoto</code>、<code>.afpub</code>）可原生打开，仅读取，含画板、图层、矢量、文字、图像与蒙版；效果、调整及其他不支持的部分会列在警告中，且 Affinity 导出不可用。
+      PSD 与 PSB、分层 TIFF（Photoshop 的图层数据存于 TIFF 中，可任意字节序读写）、<a href="https://github.com/storytold/photocraft/blob/main/docs/pdn.md">Paint.NET 的 PDN3（读取，含可编辑图层与全部 14 种混合模式）</a>、<a href="https://github.com/storytold/photocraft/blob/main/docs/ora.md">OpenRaster（读写，含图层、组与混合模式，供 Krita、MyPaint 与 GIMP 使用）</a>、<a href="https://github.com/storytold/photocraft/blob/main/docs/xcf.md">GIMP XCF（读取，含图层、组、蒙版、混合模式、通道与选区）</a>、<a href="https://github.com/storytold/photocraft/blob/main/docs/kra.md">Krita 的 .kra（读取，含绘画图层、组、混合模式与透明度蒙版）</a>、SVG（作为形状图层打开，作为矢量智能对象置入），以及扁平的 PNG、JPEG、TIFF、WebP（有损与无损）、GIF、BMP、TGA、ICO、QOI、PNM、OpenEXR、Radiance HDR 与 FITS（天文图像：8/16 位与 32 位浮点，灰度或 RGB，保留文件头），还有原生的 <code>.pcraft</code> 格式。扁平格式保留它们所支持的位深：PNG 保留 8/16 位样本，TIFF 保留 8/16 位与 32 位浮点样本，OpenEXR 保留半精度/浮点样本；JPEG、WebP 及其他 8 位格式会以导出警告的方式降低更高位深的样本。各格式详情见 <a href="https://github.com/storytold/craft-libs/tree/main/crates/image-codecs#capability-matrix-default-build">编解码能力矩阵</a>。来自 iPhone 和 Mac 的 HEIC 照片为只读（包含在官方构建中；源码构建可使用可选的 <code>--features heif</code>）。AVIF 在可选的 <code>avif</code> 构建特性下仅可写入；AVIF 解码与 JPEG XL 均不可用。Affinity 文档（<code>.af</code>、<code>.afdesign</code>、<code>.afphoto</code>、<code>.afpub</code>）可原生打开，仅读取，含画板、图层、矢量、文字、图像与蒙版；效果、调整及其他不支持的部分会列在警告中，且 Affinity 导出不可用。
     </td>
     <td width="33%" valign="top">
       <h4>🪄 日常必备</h4>
@@ -219,7 +223,7 @@
 
 PhotoCraft 的 PSD 支持是一个独立的 crate，依据 Adobe 公开规范编写，并用真实世界的文件语料进行测试。
 
-- **忠实的往返：** 打开并重新保存文档，在 psd-tools 测试集 309 个文件中的 307 个、以及我们混合的 ag-psd/psd-tools 集 170 个中的 169 个上渲染结果一致（`crates/io/tests/corpus.rs`；用 `cargo xtask corpus --psd-tools` 获取 psd-tools 集），任何我们尚未建模的部分（原始数据块、描述符、额外信息）会被保留而非丢弃。重新保存的文件与其源文件并非逐字节相同：PhotoCraft 会重写图像资源、图层记录与合成图。只有独立的 `photocraft-psd` crate 在不经过文档模型的情况下解析和写入文件，才能逐字节复现每一个可解析的语料文件（`crates/psd/tests/corpus.rs`）。
+- **忠实的往返：** 打开并重新保存文档，在 psd-tools 测试集 309 个文件中的 307 个、以及我们混合的 ag-psd/psd-tools 集 170 个中的 169 个上渲染结果一致（`crates/io/tests/it/corpus.rs`；用 `cargo xtask corpus --psd-tools` 获取 psd-tools 集），任何我们尚未建模的部分（原始数据块、描述符、额外信息）会被保留而非丢弃。重新保存的文件与其源文件并非逐字节相同：PhotoCraft 会重写图像资源、图层记录与合成图。只有独立的 `craft-psd` crate 在不经过文档模型的情况下解析和写入文件，才能逐字节复现每一个可解析的语料文件（`craft-psd/tests/it/corpus.rs`）。
 - **像素级匹配：** 一个合成预言机将我们的渲染与 Photoshop 自身的合并图像进行对比，涵盖渐变插值（经典、感知与线性）、图层效果、形状描边、剪贴与填充不透明度。
 - **大型文档：** PSB、16 与 32 位文件，以及 CMYK 与 Lab 文档都能原生打开。
 
@@ -242,8 +246,8 @@ photocraft-cli batch --actions grade.json --in ./raw --out ./graded
 # 每个子命令都会自我说明
 photocraft-cli batch --help
 
-# 让智能体通过 MCP 驱动它（无界面，或桥接到正在运行的应用）
-photocraft-cli mcp
+# 让智能体通过 MCP 驱动它，并把读写限制在这些目录里（或桥接到正在运行的应用：docs/mcp.md）
+photocraft-cli mcp --headless --automation-read-root ./work --automation-write-root ./work
 ```
 
 桌面应用还提供了一个经过认证、仅限回环（loopback）的控制通道（`photocraft --control`），用于检视 UI 状态、用指针事件驱动工具，以及截取离屏截图。本 README 中的每张图片都是这样渲染出来的。参见 [`docs/control-protocol.md`](https://github.com/storytold/photocraft/blob/main/docs/control-protocol.md)。
@@ -279,6 +283,8 @@ CRAFT_FONTS_DIR="$PWD/../craft-fonts" cargo run --release -p photocraft
 
 新贡献者与 AI 智能体：请从 [`AGENTS.md`](https://github.com/storytold/photocraft/blob/main/AGENTS.md) 开始，然后是 [`docs/`](https://github.com/storytold/photocraft/tree/main/docs)。
 
+使用 Nix 时，可用 `nix develop`、`nix build` 或 `nix run`。支持的目标平台与桌面依赖见 [Nix 开发与打包](https://github.com/storytold/photocraft/blob/main/docs/nix.md)。
+
 适用于 macOS、Windows、Linux、FreeBSD 与 Web 的安装包都附在每个 [GitHub 发布](https://github.com/storytold/photocraft/releases) 中。在 Linux 上你可以选择 AppImage、<code>.deb</code>、<code>.rpm</code>、tar 包或 Flatpak 打包。该打包需要来自 [Flathub](https://flathub.org/setup) 的 freedesktop 运行时，`flatpak` 会一并提示安装：
 
 ```sh
@@ -290,17 +296,19 @@ Flatpak 通过主机的 CUPS 套接字打印（文件 › 打印直接以 IPP �
 
 AppImage 无需安装：首次运行会在 `~/.local/share` 注册其启动器图标与菜单项，这样在 Wayland 上 dock 就会显示 PhotoCraft 的图标。设置 `PHOTOCRAFT_NO_DESKTOP_INTEGRATION=1` 可跳过这一步，并参见 [`docs/releasing.md`](https://github.com/storytold/photocraft/blob/main/docs/releasing.md) › Linux 来撤销它。
 
-在 Wayland 会话下，拖到窗口上的文件尚无法打开：egui 底层的窗口库 winit 0.30 尚不支持 Wayland 的拖放（#386）。请使用文件 › 打开，或在文件管理器中复制图片后用 Ctrl+V 粘贴。要拖放的话，请在 XWayland 下启动 PhotoCraft：`WAYLAND_DISPLAY= photocraft`、`WAYLAND_DISPLAY= ./photocraft-<version>-linux-x86_64.AppImage`，或 `flatpak run --nosocket=wayland --socket=x11 ai.storyteller.photocraft`。在 Wayland 上，PhotoCraft 会在一个提示里显示适用于你安装的命令，直到你关闭它。偏好设置 › 性能 › Linux 显示服务器 = X11 会在每次启动时做同样的事。在 fractional 显示缩放（125%、150%、175%）下，XWayland 窗口以较低分辨率绘制再由合成器放大，因此界面在那里会模糊；原生 Wayland 始终清晰（#1072）。
+要使用内置的 CLI，运行 `./photocraft-<version>-linux-x86_64.AppImage --cli --help`，或用 `--cli mcp` 在 stdio 上启动 MCP 服务器。CLI 启动会跳过桌面集成。名为 `photocraft-cli` 的符号链接同样会选中 CLI；参见 [`docs/development.md`](https://github.com/storytold/photocraft/blob/main/docs/development.md#headless-cli)。
 
-在 macOS 上，命令行工具以 `photocraft-cli-<version>-macos-universal.zip` 形式提供。该二进制文件使用与应用相同的开发者 ID 签名，并由 Apple 公证。裸二进制无法像 DMG 那样携带钉固的公证票据，因此首次运行时 macOS 会在线检查公证状态。你可以自行确认：
+在 Wayland 会话下，拖到窗口上的文件尚无法打开：egui 底层的窗口库 winit 0.30 尚不支持 Wayland 的拖放（#386）。请使用文件 › 打开，或在文件管理器中复制图片后用 Ctrl+V 粘贴。要拖放的话，请在 XWayland 下启动 PhotoCraft：`WAYLAND_DISPLAY= photocraft`、`WAYLAND_DISPLAY= ./photocraft-<version>-linux-x86_64.AppImage`，或 `flatpak run --nosocket=wayland --socket=x11 ai.storyteller.photocraft`。在 Wayland 上，PhotoCraft 会在一个提示里显示适用于你安装的命令，直到你关闭它。偏好设置 › 性能 › Linux 显示服务器 = X11 也会在每次启动时做同样的事——前提是有一个正在运行的 X 服务器（已设置 `DISPLAY`）。Flatpak 在 Wayland 会话下没有 X 服务器，所以该偏好在那里无法生效，PhotoCraft 会明确提示；请改为执行一次 `flatpak override --user --nosocket=wayland --socket=x11 ai.storyteller.photocraft`（`flatpak override --user --reset ai.storyteller.photocraft` 会移除它，同时清除你为 PhotoCraft 设置的所有其他覆盖项）。在 fractional 显示缩放（125%、150%、175%）下，XWayland 窗口以较低分辨率绘制再由合成器放大，因此界面在那里会模糊；原生 Wayland 始终清晰（#1072）。
+
+在 macOS 上，命令行工具以 `photocraft-cli-<version>-macos-<arch>.zip` 形式提供，其中 `<arch>` 为 Apple 芯片的 `aarch64`、Intel 的 `x86_64`，或两者皆可的 `universal`。独立的 `aarch64` 与 `x86_64` 文件从下一版开始提供。该二进制文件使用与应用相同的开发者 ID 签名，并由 Apple 公证。裸二进制无法像 DMG 那样携带钉固的公证票据，因此首次运行时 macOS 会在线检查公证状态。你可以自行确认：
 
 ```sh
-ditto -x -k photocraft-cli-<version>-macos-universal.zip .
-spctl --assess --type install -vv photocraft-cli-<version>-macos-universal/photocraft-cli
+ditto -x -k photocraft-cli-<version>-macos-<arch>.zip .
+spctl --assess --type install -vv photocraft-cli-<version>-macos-<arch>/photocraft-cli
 # ... accepted, source=Notarized Developer ID（已接受，来源=已公证的开发者 ID）
 ```
 
-在 FreeBSD 14（x86_64）上，发布版提供了一个按 `/usr/local` 布局的 tar 包。先安装运行时库，再解包到该处：
+在 FreeBSD 15.1 或更高版本（x86_64）上，发布版提供了一个按 `/usr/local` 布局的 tar 包。先安装运行时库，再解包到该处：
 
 ```sh
 pkg install libxkbcommon wayland libX11 libXcursor libXrandr libXi libxcb mesa-libs vulkan-loader gtk3 fontconfig freetype2 alsa-lib
@@ -311,7 +319,7 @@ photocraft
 维护者：[`docs/releasing.md`](https://github.com/storytold/photocraft/blob/main/docs/releasing.md) 说明了发布版如何构建、签名与发布。
 
 > [!IMPORTANT]
-> **状态：** PhotoCraft 目前处于早期 alpha 阶段，我们想坦诚地说明它所处的位置：Photoshop 的大部分功能面以某种形式存在，但**它还不能在专业的日常工作中替代 Photoshop**。最大的缺口在于 AI/生成式功能、15 个缺失的工具、排版与专业工作流的深度，以及插件兼容性。每个 Photoshop 菜单项都已连接到一个命令（[`docs/parity-checklist.md`](https://github.com/storytold/photocraft/blob/main/docs/parity-checklist.md)），但那衡量的是"接线"，而非"行为"。诚实的、逐维度的图景以及我们下一步的方向，见 [roadmap](https://github.com/storytold/photocraft/blob/main/ROADMAP.md) 与 [parity assessment](https://github.com/storytold/photocraft/blob/main/docs/target-app-parity.md)。请预期会有粗糙的边缘，并提交 issue（请附上你的操作系统、文档尺寸、图层数与截图）。你也可以在 [Discord](https://discord.gg/artcraft) 上告诉我们哪里出了问题。
+> **状态：** PhotoCraft 目前处于早期 alpha 阶段，我们想坦诚地说明它所处的位置：Photoshop 的大部分功能面以某种形式存在，但**它还不能在专业的日常工作中替代 Photoshop**。最大的缺口在于 AI/生成式功能、排版与专业工作流的深度，以及插件兼容性；作为对照基准的 68 个 Photoshop 工具箱工具均已具备（艺术历史记录画笔仍为部分实现）。每个 Photoshop 菜单项都已连接到一个命令（[`docs/parity-checklist.md`](https://github.com/storytold/photocraft/blob/main/docs/parity-checklist.md)），但那衡量的是"接线"，而非"行为"。诚实的、逐维度的图景以及我们下一步的方向，见 [roadmap](https://github.com/storytold/photocraft/blob/main/ROADMAP.md) 与 [parity assessment](https://github.com/storytold/photocraft/blob/main/docs/target-app-parity.md)。请预期会有粗糙的边缘，并提交 issue（请附上你的操作系统、文档尺寸、图层数与截图）。你也可以在 [Discord](https://discord.gg/artcraft) 上告诉我们哪里出了问题。
 
 ## 社区打包
 
@@ -348,7 +356,7 @@ PhotoCraft 用真实文件进行测试：我们自己的、由 Photoshop 创作�
 
 **刚接触 PhotoCraft？** 请从 [getartcraft.com 上的 PhotoCraft 页面](https://getartcraft.com/apps/photocraft) 下载。这是最简单的安装方式。
 
-**想要特定的构建或格式？** 在 GitHub 上，[最新发布](https://github.com/storytold/photocraft/releases/latest) 列出了下方所有构建，[所有发布](https://github.com/storytold/photocraft/releases) 则有更早的版本及其说明。文件名中的 `<ver>` 是版本号，`SHA256SUMS.txt` 列出了每个文件的校验和。
+**想要特定的构建或格式？** 在 GitHub 上，[最新发布](https://github.com/storytold/photocraft/releases/latest) 列出了下方所有构建，[所有发布](https://github.com/storytold/photocraft/releases) 则收录更早的版本及其说明。文件名中的 `<ver>` 是版本号，`SHA256SUMS.txt` 列出了每个文件的校验和。
 
 ### Windows
 
@@ -356,15 +364,18 @@ PhotoCraft 用真实文件进行测试：我们自己的、由 Photoshop 创作�
 |---|---|---|
 | x64（64 位 Intel/AMD） | `photocraft-<ver>-windows-x64.msi` | `photocraft-<ver>-windows-x64-portable.zip` |
 | arm64（骁龙及其他 ARM 电脑） | `photocraft-<ver>-windows-arm64.msi` | `photocraft-<ver>-windows-arm64-portable.zip` |
-| x86（32 位） | `photocraft-<ver>-windows-x86.msi` | `photocraft-<ver>-windows-x86-portable.zip` |
 
 安装包与可执行文件均经过代码签名。
 
 ### macOS
 
+文件名里出现 `<arch>` 时，Apple 芯片请选 `aarch64`，Intel 请选 `x86_64`；`universal` 下载在两种 Mac 上都能运行。独立的 Apple 芯片与 Intel 文件从下一版开始提供；更早的发布只有 `universal` 文件。
+
 | 构建 | 文件 | 说明 |
 |---|---|---|
+| 应用，Apple 芯片或 Intel | `photocraft-<ver>-macos-<arch>.dmg` | 已签名并公证 |
 | 应用，通用版（Apple 芯片 + Intel） | `photocraft-<ver>-macos-universal.dmg` | 已签名并公证 |
+| 命令行工具，Apple 芯片或 Intel | `photocraft-cli-<ver>-macos-<arch>.zip` | 已签名并公证 |
 | 命令行工具，通用版 | `photocraft-cli-<ver>-macos-universal.zip` | 已签名并公证 |
 
 ### Linux
@@ -380,6 +391,8 @@ PhotoCraft 用真实文件进行测试：我们自己的、由 Photoshop 创作�
 RISC-V（riscv64）：仅有 `photocraft-<ver>-linux-riscv64.tar.gz`，基于 Ubuntu 24.04 构建（需要 glibc 2.39+）。
 
 ### FreeBSD
+
+当前预编译的 FreeBSD 发布包要求 FreeBSD 15.1 或更高版本。它们使用共享的 FreeBSD 15.1-STABLE 发布目标构建；这些二进制文件不支持更早的 FreeBSD 版本。
 
 | 构建 | 文件 |
 |---|---|
@@ -399,13 +412,29 @@ PhotoCraft 是 **Crafting 应用** 之一：来自 [ArtCraft](https://getartcraf
 
 | | 应用 | 用途 | 代码 | 了解更多 |
 |:-:|---|---|---|---|
-| <img src="https://raw.githubusercontent.com/storytold/photocraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.photocraft.png" alt="" width="32" height="32"> | **PhotoCraft** | **图像处理：图层、蒙版、文字与真正的 PSD 文件 · 你在这里** | [GitHub](https://github.com/storytold/photocraft) | [官网](https://getartcraft.com/apps/photocraft) |
+| <img src="https://raw.githubusercontent.com/storytold/photocraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.photocraft.png" alt="" width="32" height="32"> | **PhotoCraft** | 图像处理：图层、蒙版、文字与真正的 PSD 文件 | [GitHub](https://github.com/storytold/photocraft) | [官网](https://getartcraft.com/apps/photocraft) |
 | <img src="https://raw.githubusercontent.com/storytold/vectorcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.vectorcraft.png" alt="" width="32" height="32"> | **VectorCraft** | 矢量插画 | [GitHub](https://github.com/storytold/vectorcraft) | [官网](https://getartcraft.com/apps/vectorcraft) |
 | <img src="https://raw.githubusercontent.com/storytold/filmcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.filmcraft.png" alt="" width="32" height="32"> | **FilmCraft** | 视频编辑、调色与声音 | [GitHub](https://github.com/storytold/filmcraft) | [官网](https://getartcraft.com/apps/filmcraft) |
 | <img src="https://raw.githubusercontent.com/storytold/lightcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.lightcraft.png" alt="" width="32" height="32"> | **LightCraft** | 照片图库与 Raw 显影 | [GitHub](https://github.com/storytold/lightcraft) | [官网](https://getartcraft.com/apps/lightcraft) |
 | <img src="https://raw.githubusercontent.com/storytold/pdfcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.pdfcraft.png" alt="" width="32" height="32"> | **PdfCraft** | 阅读、整理与保护 PDF | [GitHub](https://github.com/storytold/pdfcraft) | [官网](https://getartcraft.com/apps/pdfcraft) |
 | <img src="https://raw.githubusercontent.com/storytold/effectcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.effectcraft.png" alt="" width="32" height="32"> | **EffectCraft** | 动态图形与视觉特效 | [GitHub](https://github.com/storytold/effectcraft) | [官网](https://getartcraft.com/apps/effectcraft) |
 | <img src="https://raw.githubusercontent.com/storytold/designcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.designcraft.png" alt="" width="32" height="32"> | **DesignCraft** | 页面排版与出版 | [GitHub](https://github.com/storytold/designcraft) | [官网](https://getartcraft.com/apps/designcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/figcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.figcraft.png" alt="" width="32" height="32"> | **FigCraft** | 界面设计与原型 | [GitHub](https://github.com/storytold/figcraft) | [官网](https://getartcraft.com/apps/figcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/wordcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.wordcraft.png" alt="" width="32" height="32"> | **WordCraft** | 文字处理与文档 | [GitHub](https://github.com/storytold/wordcraft) | [官网](https://getartcraft.com/apps/wordcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/soundcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.soundcraft.png" alt="" width="32" height="32"> | **SoundCraft** | 音频录制与编辑 | [GitHub](https://github.com/storytold/soundcraft) | [官网](https://getartcraft.com/apps/soundcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/deckcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.deckcraft.png" alt="" width="32" height="32"> | **DeckCraft** | 演示文稿与幻灯片 | [GitHub](https://github.com/storytold/deckcraft) | [官网](https://getartcraft.com/apps/deckcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/cadcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.cadcraft.png" alt="" width="32" height="32"> | **CADCraft** | 计算机辅助设计 | [GitHub](https://github.com/storytold/cadcraft) | [官网](https://getartcraft.com/apps/cadcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/gridcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.gridcraft.png" alt="" width="32" height="32"> | **GridCraft** | 电子表格与数据 | [GitHub](https://github.com/storytold/gridcraft) | [官网](https://getartcraft.com/apps/gridcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/texturecraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.texturecraft.png" alt="" width="32" height="32"> | **TextureCraft** | 3D 纹理绘制 | [GitHub](https://github.com/storytold/texturecraft) | [官网](https://getartcraft.com/apps/texturecraft) |
+| <img src="https://raw.githubusercontent.com/storytold/craft-anything/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.craft-anything.png" alt="" width="32" height="32"> | **Craft Anything** | 看懂任何软件，然后构建属于自己的工具 | [GitHub](https://github.com/storytold/craft-anything) | [官网](https://getartcraft.com/apps/craft-anything) |
+| <img src="https://raw.githubusercontent.com/tangency-labs/solidcraft/main/assets/icons/app/linux/exports/hicolor/64x64/apps/io.tangencylabs.solidcraft.png" alt="" width="32" height="32"> | **SolidCraft** | 参数化 3D CAD，由 Tangency Labs 打造（社区应用） | [GitHub](https://github.com/tangency-labs/solidcraft) |  |
+| <img src="https://raw.githubusercontent.com/storytold/anicraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.anicraft.png" alt="" width="32" height="32"> | **AniCraft** | 2D 矢量动画 | [GitHub：AniCraft](https://github.com/storytold/anicraft) | [官网](https://getartcraft.com/apps/anicraft) |
+|  | **ArtCraft** | AI 辅助的图像与视频创作 | [GitHub：ArtCraft](https://github.com/storytold/artcraft) | [官网](https://getartcraft.com/) |
+| <img src="https://raw.githubusercontent.com/storytold/craft-launcher/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.artcraft-launcher.png" alt="" width="32" height="32"> | **ArtCraft Launcher** | 发现并安装 Craft 应用 | [GitHub：ArtCraft Launcher](https://github.com/storytold/craft-launcher) | [发布版](https://github.com/storytold/craft-launcher/releases) |
+| <img src="https://raw.githubusercontent.com/storytold/fontcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.fontcraft.png" alt="" width="32" height="32"> | **FontCraft** | 浏览、对比与管理字体 | [GitHub：FontCraft](https://github.com/storytold/fontcraft) |  |
+| <img src="https://raw.githubusercontent.com/storytold/loopcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.loopcraft.png" alt="" width="32" height="32"> | **LoopCraft** | 节拍、乐句与歌曲 | [GitHub：LoopCraft](https://github.com/storytold/loopcraft) |  |
+| <img src="https://raw.githubusercontent.com/storytold/materialcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.materialcraft.png" alt="" width="32" height="32"> | **MaterialCraft** | 程序化材质 | [GitHub：MaterialCraft](https://github.com/storytold/materialcraft) | [官网](https://getartcraft.com/apps/materialcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/stencilcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.stencilcraft.png" alt="" width="32" height="32"> | **StencilCraft** | 模板设计与切割准备 | [GitHub：StencilCraft](https://github.com/storytold/stencilcraft) |  |
 
 还有 [**ArtCraft**](https://getartcraft.com/) 本身，我们面向想要真正掌控权的艺术家的 AI 图像与视频工作室。
 

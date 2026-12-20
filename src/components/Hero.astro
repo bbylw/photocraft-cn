@@ -1,0 +1,105 @@
+---
+import { Image } from 'astro:assets';
+import { demoShot, site } from '../data/site';
+import fox from '../assets/apps/photocraft.png';
+---
+
+<section class="hero" id="top">
+  <div class="hero__deco" aria-hidden="true">
+    <span class="hero__sun"></span>
+    <span class="hero__ring"></span>
+    <span class="hero__dots"></span>
+    <span class="hero__side-text">画布 · 新生 · 由你掌控</span>
+  </div>
+
+  <div class="wrap hero__in">
+    <div class="hero__meta">
+      <span><i></i> 独立开源图像编辑器</span>
+      <span>净室重写</span>
+      <span>100% Rust</span>
+      <span class="hero__meta-end">EARLY ALPHA · 2026</span>
+    </div>
+
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <p class="hero__eyebrow">
+          <span class="seal">狐</span>
+          <span>PhotoCraft</span>
+          <i>/</i>
+          <span>PURE RUST</span>
+        </p>
+        <h1 class="hero__title">
+          <span class="hero__line">把 Photoshop</span>
+          <span class="hero__line hero__line--accent"><em>重新画一遍。</em></span>
+        </h1>
+        <p class="hero__lede">
+          PhotoCraft 是用纯 Rust 从零重写、以净室方式重新实现 Adobe Photoshop 的原生图像编辑器。图层、蒙版、调整、文字、矢量、画笔，以及真正的 PSD 文件——都在一个离线、开源、属于你的应用里。
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--red btn--lg" href={site.download}>
+            下载 PhotoCraft
+            <span class="btn__icon" aria-hidden="true">↓</span>
+          </a>
+          <a class="textlink" href={site.github} target="_blank" rel="noopener noreferrer">
+            <span>在 GitHub 查看源码</span>
+            <i aria-hidden="true">↗</i>
+          </a>
+        </div>
+        <ul class="hero__ticks" aria-label="核心信息">
+          <li><b>72</b> 个工具</li>
+          <li><b>500+</b> 条命令</li>
+          <li><b>307/309</b> PSD 往返</li>
+          <li><b>MIT</b> / Apache-2.0</li>
+        </ul>
+      </div>
+
+      <div class="hero__stage">
+        <div class="hero__frame-back" aria-hidden="true"></div>
+        <figure class="hero__print">
+          <div class="hero__print-bar" aria-hidden="true">
+            <span class="hero__print-dots"><i></i><i></i><i></i></span>
+            <span>PHOTOCRAFT / LIVE DOCUMENT</span>
+            <span>01</span>
+          </div>
+          <div class="hero__print-media">
+            <Image
+              src={demoShot}
+              alt="PhotoCraft 正在编辑葛饰北斋的《神奈川冲浪里》：画布上有带投影的标题卡、可编辑文字图层，以及自然饱和度和曲线调整图层。"
+              widths={[720, 1080, 1440]}
+              sizes="(max-width: 900px) 92vw, 56vw"
+              format="webp"
+              quality={86}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+          <figcaption class="hero__print-cap">
+            <span><b>FIG. 01</b> 《神奈川冲浪里》</span>
+            <span>葛饰北斋, c. 1831</span>
+          </figcaption>
+        </figure>
+
+        <div class="hero__fox" aria-hidden="true">
+          <Image src={fox} alt="" width={112} height={112} />
+        </div>
+
+        <div class="sticker sticker--psd" aria-hidden="true">
+          <span>PSD 往返</span>
+          <b>307<small>/309</small></b>
+          <em>渲染一致</em>
+        </div>
+
+        <div class="sticker sticker--native" aria-hidden="true">
+          <span>原生合成</span>
+          <b>NO<br/>ELECTRON</b>
+          <em>METAL · VULKAN · DX12</em>
+        </div>
+      </div>
+    </div>
+
+    <a class="hero__scroll" href="#canvas">
+      <span>往下，亲手调一张</span>
+      <i aria-hidden="true">↓</i>
+    </a>
+  </div>
+</section>
